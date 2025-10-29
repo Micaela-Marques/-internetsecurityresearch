@@ -165,6 +165,8 @@ function displayResults() {
         shieldIcon.className = 'result-shield-icon green';
     } else if (score >= 50) {
         shieldIcon.className = 'result-shield-icon yellow';
+    } else if (score >= 30) {
+        shieldIcon.className = 'result-shield-icon orange';
     } else {
         shieldIcon.className = 'result-shield-icon red';
     }
@@ -182,11 +184,13 @@ function updateProtectionCircle() {
     const offset = circumference - (score / 100) * circumference;
     
     // Choose color based on score
-    let color = '#10b981'; // green
+    let color = '#ef4444'; // red (default for low scores)
     if (score >= 70) {
         color = '#10b981'; // green
     } else if (score >= 50) {
         color = '#f59e0b'; // yellow
+    } else if (score >= 30) {
+        color = '#f97316'; // orange
     } else {
         color = '#ef4444'; // red
     }
@@ -256,31 +260,33 @@ function displayBarChart() {
 function displayFeedbackMessage() {
     const feedbackDiv = document.getElementById('feedback-message');
     
-    // Count safe and unsafe answers
-    let safeCount = 0;
-    let unsafeCount = 0;
-    
-    for (let i = 0; i < answers.length; i++) {
-        if (answers[i] === safeAnswers[i]) {
-            safeCount++;
-        } else {
-            unsafeCount++;
-        }
-    }
-    
     let message = '';
+    let level = '';
     
-    if (safeCount === unsafeCount) {
-        // 50% safe, 50% unsafe
-        message = 'Você está na média! Seus hábitos de segurança digital precisam de mais atenção em algumas áreas. Revise suas práticas e melhore sua proteção na internet.';
-    } else if (safeCount > unsafeCount) {
-        // Majority safe
-        message = 'Parabéns! Sua pontuação indica um bom nível de atenção e cuidado ao navegar e usar a internet. Mantenha-se atualizado(a) e continue com seus bons hábitos de segurança.';
+    // Use the calculated score to determine level
+    if (score < 30) {
+        level = 'Ruim';
+        message = 'Seus hábitos de segurança digital precisam de atenção imediata. Você está exposto a riscos significativos na internet. É crucial que você comece a adotar práticas mais seguras imediatamente.';
+    } else if (score >= 30 && score < 40) {
+        level = 'Atenção';
+        message = 'Você precisa prestar mais atenção aos seus hábitos de segurança digital. Sua exposição a riscos é moderada. Considere revisar suas práticas e implementar medidas de proteção mais robustas.';
+    } else if (score >= 40 && score < 50) {
+        level = 'Razoável';
+        message = 'Seu nível de segurança é razoável, mas ainda há espaço para melhorias. Algumas áreas precisam de mais atenção. Continue trabalhando para fortalecer sua proteção digital.';
+    } else if (score >= 50 && score < 70) {
+        level = 'Bom';
+        message = 'Seu nível de atenção à segurança digital é bom! Você demonstra conscientização, mas ainda pode melhorar em algumas práticas. Continue com seus bons hábitos e procure sempre estar atualizado sobre as melhores práticas de segurança.';
+    } else if (score >= 70 && score < 100) {
+        level = 'Muito Bom';
+        message = 'Parabéns! Você demonstra um excelente nível de atenção e cuidado com sua segurança digital. Mantenha-se atualizado(a) e continue com seus bons hábitos de proteção.';
     } else {
-        // Majority unsafe
-        message = 'Seu nível de atenção é bom! Sua pontuação indica que você está no caminho certo. Lembre-se, o cuidado constante é essencial para a sua segurança digital. Continue atento(a) às dicas de proteção.';
+        level = 'Excelente';
+        message = 'Excelente! Você está exemplar em seus hábitos de segurança digital. Você compreende os riscos e toma as precauções necessárias. Continue mantendo esse nível de proteção!';
     }
     
-    feedbackDiv.innerHTML = `<div class="feedback-text">${message}</div>`;
+    feedbackDiv.innerHTML = `
+        <div class="feedback-level">Nível de Proteção: <strong>${level}</strong></div>
+        <div class="feedback-text">${message}</div>
+    `;
 }
 
