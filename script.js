@@ -34,6 +34,7 @@ const landingPage = document.getElementById('landing-page');
 const surveyContainer = document.getElementById('survey-container');
 const resultsContainer = document.getElementById('results-container');
 const startBtn = document.getElementById('start-survey-btn');
+const backBtn = document.getElementById('back-to-landing-btn');
 const questionsList = document.getElementById('questions-list');
 const progressPercent = document.getElementById('progress-percent');
 const restartBtn = document.getElementById('restart-btn');
@@ -44,6 +45,15 @@ startBtn.addEventListener('click', () => {
     landingPage.classList.add('hidden');
     surveyContainer.classList.remove('hidden');
     showAllQuestions();
+});
+
+// Back to landing page
+backBtn.addEventListener('click', () => {
+    surveyContainer.classList.add('hidden');
+    landingPage.classList.remove('hidden');
+    // Reset survey state
+    answers = [];
+    score = 0;
 });
 
 // Restart survey
@@ -115,7 +125,7 @@ function updateProgress() {
 }
 
 function checkAllAnswered() {
-    const allAnswered = answers.every(a => a !== null);
+    const allAnswered = answers.every(a => a !== null && a !== undefined);
     submitButton.disabled = !allAnswered;
 }
 

@@ -40,7 +40,7 @@
             <div class="info-cards">
                 <div class="info-card">
                     <div class="info-icon blue">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
                             <rect x="6" y="3" width="12" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
                             <path d="M10 15H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                         </svg>
@@ -51,7 +51,7 @@
 
                 <div class="info-card">
                     <div class="info-icon purple">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
                             <rect x="4" y="9" width="16" height="12" rx="2" stroke="currentColor" stroke-width="2"/>
                             <circle cx="12" cy="15" r="1.5" fill="currentColor"/>
                             <path d="M12 11V13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -63,7 +63,7 @@
 
                 <div class="info-card">
                     <div class="info-icon green">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
                             <path d="M12 2L4 5V11C4 16.55 7.16 21.74 12 23C16.84 21.74 20 16.55 20 11V5L12 2Z" stroke="currentColor" stroke-width="2"/>
                             <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
@@ -78,6 +78,14 @@
     <!-- Survey Container -->
     <div class="container survey-container hidden" id="survey-container">
         <div class="survey-content">
+            <!-- Back Button -->
+            <button class="back-button" id="back-to-landing-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Voltar
+            </button>
+
             <!-- Progress Indicator -->
             <div class="progress-section">
                 <span class="progress-label">Progresso</span>
@@ -133,6 +141,21 @@
             <!-- Feedback Message -->
             <div class="feedback-message" id="feedback-message">
                 <!-- Will be populated by JavaScript -->
+            </div>
+
+            <!-- Conclusion Section -->
+            <div class="conclusion-section">
+                <h3 class="conclusion-title">📝 Conclusão e Próximos Passos</h3>
+                <p class="conclusion-text">Os resultados mostram que, embora você tenha um bom nível de conscientização, a exposição a riscos digitais é alta. A segurança digital é uma prática constante.</p>
+                
+                <h4 class="recommendations-title">Recomendamos:</h4>
+                <ul class="recommendations-list">
+                    <li><strong>Revisar e Fortalecer Suas Senhas:</strong> Use um gerenciador de senhas para garantir que cada conta tenha uma senha única e forte.</li>
+                    <li><strong>Manter a Desconfiança:</strong> Evite clicar em links ou fornecer dados em mensagens não solicitadas ou sites que não parecem 100% seguros.</li>
+                    <li><strong>Ativar Verificação em Duas Etapas:</strong> Proteja suas contas com uma camada adicional de segurança.</li>
+                </ul>
+                
+                <p class="conclusion-note"><strong>Lembre-se:</strong> Estar ciente dos riscos é o primeiro passo. Agir para proteger suas informações é a chave para uma navegação segura.</p>
             </div>
 
             <!-- Restart Button -->
