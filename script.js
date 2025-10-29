@@ -26,7 +26,6 @@ const safeAnswers = [
     false   // Q10: Não is safe (reads app permissions)
 ];
 
-let currentQuestion = 0;
 let answers = [];
 let score = 0;
 
@@ -35,69 +34,89 @@ const landingPage = document.getElementById('landing-page');
 const surveyContainer = document.getElementById('survey-container');
 const resultsContainer = document.getElementById('results-container');
 const startBtn = document.getElementById('start-survey-btn');
-const questionCard = document.getElementById('question-card');
+const questionsList = document.getElementById('questions-list');
 const progressPercent = document.getElementById('progress-percent');
 const restartBtn = document.getElementById('restart-btn');
+const submitButton = document.getElementById('submit-button');
 
 // Start survey
 startBtn.addEventListener('click', () => {
     landingPage.classList.add('hidden');
     surveyContainer.classList.remove('hidden');
-    showQuestion();
+    showAllQuestions();
 });
 
 // Restart survey
 restartBtn.addEventListener('click', () => {
-    currentQuestion = 0;
     answers = [];
     score = 0;
     
     resultsContainer.classList.add('hidden');
     surveyContainer.classList.remove('hidden');
-    showQuestion();
+    showAllQuestions();
 });
 
-function showQuestion() {
-    // Update progress
-    progressPercent.textContent = `${Math.round((currentQuestion / questions.length) * 100)}%`;
+// Submit button click
+submitButton.addEventListener('click', () => {
+    showResults();
+});
+
+function showAllQuestions() {
+    // Reset answers array
+    answers = new Array(questions.length).fill(null);
     
-    // Create question card
-    const questionNumber = currentQuestion + 1;
-    questionCard.innerHTML = `
-        <div class="question-header">
-            <div class="question-number">${questionNumber}</div>
-            <div class="question-text">${questions[currentQuestion]}</div>
+    // Create all question cards
+    questionsList.innerHTML = questions.map((question, index) => `
+        <div class="question-card" data-question-index="${index}">
+            <div class="question-header">
+                <div class="question-number">${index + 1}</div>
+                <div class="question-text">${question}</div>
+            </div>
+            <div class="answer-buttons">
+                <button class="answer-btn" data-question="${index}" data-answer="true">Sim</button>
+                <button class="answer-btn" data-question="${index}" data-answer="false">Não</button>
+            </div>
         </div>
-        <div class="answer-buttons">
-            <button class="answer-btn" data-answer="true">Sim</button>
-            <button class="answer-btn" data-answer="false">Não</button>
-        </div>
-    `;
+    `).join('');
     
-    // Add event listeners to buttons
-    const buttons = questionCard.querySelectorAll('.answer-btn');
+    // Add event listeners to all buttons
+    const buttons = questionsList.querySelectorAll('.answer-btn');
     buttons.forEach(btn => {
         btn.addEventListener('click', () => {
-            // Select the button
-            buttons.forEach(b => b.classList.remove('selected'));
+            const questionIndex = parseInt(btn.dataset.question);
+            const answer = btn.dataset.answer === 'true';
+            
+            // Update answer
+            answers[questionIndex] = answer;
+            
+            // Update selected state for this question
+            const card = btn.closest('.question-card');
+            const cardButtons = card.querySelectorAll('.answer-btn');
+            cardButtons.forEach(b => b.classList.remove('selected'));
             btn.classList.add('selected');
             
-            // Store answer
-            const answer = btn.dataset.answer === 'true';
-            answers.push(answer);
+            // Update progress
+            updateProgress();
             
-            // Move to next question after a short delay
-            setTimeout(() => {
-                currentQuestion++;
-                
-                if (currentQuestion < questions.length) {
-                    showQuestion();
-                } else {
-                    showResults();
-                }
-            }, 300);
+            // Check if all questions are answered
+            checkAllAnswered();
         });
     });
+    
+    // Initial progress update
+    updateProgress();
+    checkAllAnswered();
+}
+
+function updateProgress() {
+    const answeredCount = answers.filter(a => a !== null).length;
+    const progress = Math.round((answeredCount / questions.length) * 100);
+    progressPercent.textContent = `${progress}%`;
+}
+
+function checkAllAnswered() {
+    const allAnswered = answers.every(a => a !== null);
+    submitButton.disabled = !allAnswered;
 }
 
 function showResults() {
