@@ -172,64 +172,81 @@ function displayResults() {
     }
 }
 
+// ✅ NOVA VERSÃO — corrigida e animada
 function updateProtectionCircle() {
-    const circlePercent = document.getElementById('circle-percent');
-    circlePercent.textContent = `${score}%`;
-    
-    const circle = document.querySelector('.protection-circle');
-    
-    // Create circular progress SVG
+    const circleContainer = document.querySelector('.protection-circle');
+    if (!circleContainer) return;
+
     const radius = 85;
     const circumference = 2 * Math.PI * radius;
     const offset = circumference - (score / 100) * circumference;
-    
-    // Choose color based on score
-    let color = '#ef4444'; // red (default for low scores)
-    if (score >= 70) {
-        color = '#10b981'; // green
-    } else if (score >= 50) {
-        color = '#f59e0b'; // yellow
-    } else if (score >= 30) {
-        color = '#f97316'; // orange
-    } else {
-        color = '#ef4444'; // red
-    }
-    
-    circle.innerHTML = `
-        <svg width="180" height="180" viewBox="0 0 180 180" style="position: absolute; top: 0; left: 0;">
-            <circle
-                cx="90"
-                cy="90"
-                r="${radius}"
-                fill="none"
-                stroke="#e5e7eb"
-                stroke-width="12"
-            />
-            <circle
-                cx="90"
-                cy="90"
-                r="${radius}"
-                fill="none"
-                stroke="${color}"
-                stroke-width="12"
-                stroke-dasharray="${circumference}"
-                stroke-dashoffset="${offset}"
-                stroke-linecap="round"
-                transform="rotate(-90 90 90)"
-                style="transition: stroke-dashoffset 1s ease;"
-            />
-        </svg>
-        <div class="circle-content" style="position: relative; z-index: 2;">
-            <span class="circle-percent">${score}%</span>
-            <span class="circle-label">Proteção</span>
-        </div>
+
+    // Escolher cor conforme pontuação
+    let color = '#ef4444'; // vermelho
+    if (score >= 70) color = '#10b981'; // verde
+    else if (score >= 50) color = '#f59e0b'; // amarelo
+    else if (score >= 30) color = '#f97316'; // laranja
+
+    // Limpa o conteúdo anterior (força re-render)
+    circleContainer.innerHTML = '';
+
+    // Cria SVG base
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('width', '180');
+    svg.setAttribute('height', '180');
+    svg.setAttribute('viewBox', '0 0 180 180');
+    svg.style.position = 'absolute';
+    svg.style.top = '0';
+    svg.style.left = '0';
+
+    // Círculo de fundo (cinza)
+    const bgCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    bgCircle.setAttribute('cx', '90');
+    bgCircle.setAttribute('cy', '90');
+    bgCircle.setAttribute('r', radius);
+    bgCircle.setAttribute('fill', 'none');
+    bgCircle.setAttribute('stroke', '#e5e7eb');
+    bgCircle.setAttribute('stroke-width', '12');
+    svg.appendChild(bgCircle);
+
+    // Círculo dinâmico
+    const progressCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    progressCircle.setAttribute('cx', '90');
+    progressCircle.setAttribute('cy', '90');
+    progressCircle.setAttribute('r', radius);
+    progressCircle.setAttribute('fill', 'none');
+    progressCircle.setAttribute('stroke', color);
+    progressCircle.setAttribute('stroke-width', '12');
+    progressCircle.setAttribute('stroke-dasharray', circumference);
+    progressCircle.setAttribute('stroke-dashoffset', circumference);
+    progressCircle.setAttribute('stroke-linecap', 'round');
+    progressCircle.setAttribute('transform', 'rotate(-90 90 90)');
+    svg.appendChild(progressCircle);
+
+    // Adiciona SVG ao container
+    circleContainer.appendChild(svg);
+
+    // Adiciona texto central
+    const contentDiv = document.createElement('div');
+    contentDiv.classList.add('circle-content');
+    contentDiv.style.position = 'relative';
+    contentDiv.style.zIndex = '2';
+    contentDiv.innerHTML = `
+        <span class="circle-percent">${score}%</span>
+        <span class="circle-label">Proteção</span>
     `;
+    circleContainer.appendChild(contentDiv);
+
+    // Força animação suave
+    requestAnimationFrame(() => {
+        progressCircle.style.transition = 'stroke-dashoffset 1s ease';
+        progressCircle.setAttribute('stroke-dashoffset', offset);
+    });
 }
 
 function displayBarChart() {
     const barChart = document.getElementById('bar-chart');
     
-    // Count Sim and Não answers
     let simCount = 0;
     let naoCount = 0;
     
@@ -238,7 +255,6 @@ function displayBarChart() {
         else naoCount++;
     });
     
-    // Calculate bar heights (max 180px)
     const maxHeight = 180;
     const simHeight = Math.max(20, (simCount / 10) * maxHeight);
     const naoHeight = Math.max(20, (naoCount / 10) * maxHeight);
@@ -263,7 +279,6 @@ function displayFeedbackMessage() {
     let message = '';
     let level = '';
     
-    // Use the calculated score to determine level
     if (score < 30) {
         level = 'Ruim';
         message = 'Seus hábitos de segurança digital precisam de atenção imediata. Você está exposto a riscos significativos na internet. É crucial que você comece a adotar práticas mais seguras imediatamente.';
@@ -289,4 +304,3 @@ function displayFeedbackMessage() {
         <div class="feedback-text">${message}</div>
     `;
 }
-

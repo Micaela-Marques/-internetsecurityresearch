@@ -22,17 +22,17 @@ Um quiz interativo e moderno sobre segurança digital com design mobile-first, d
 
 Se quiser testar com um servidor HTTP (recomendado):
 
-#### Python
-```bash
-python -m http.server 8000
-```
-Acesse: `http://localhost:8000`
+1. Abra um terminal na pasta do projeto
+2. Certifique-se de ter o Node.js instalado
+3. Execute o comando `npm install` para instalar as dependências (caso necessário)
+4. Inicie o servidor local com o comando:
+   ```
+   npm run dev
+   ```
+5. Acesse o endereço informado no terminal (geralmente `http://localhost:5173` ou similar) no seu navegador
 
-#### Node.js (usando http-server)
-```bash
-npx http-server
-```
-Acesse: `http://localhost:8080`
+
+
 
 ## 📊 Sistema de Pontuação
 
