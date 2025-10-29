@@ -1,0 +1,17 @@
+{
+  "name": "pesquisa-seguranca-digital",
+  "version": "1.0.0",
+  "description": "Quiz interativo sobre segurança digital",
+  "scripts": {
+    "dev": "npx live-server --port=3000 --open=/index.html",
+    "start": "npx live-server --port=3000 --open=/index.html"
+  },
+  "keywords": [
+    "security",
+    "quiz",
+    "digital"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisa de Segurança Digital</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container" id="landing-page">
+        <div class="landing-content">
+            <!-- Shield Icon -->
+            <div class="shield-icon">
+                <div class="shield-gradient">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L4 5V11C4 16.55 7.16 21.74 12 23C16.84 21.74 20 16.55 20 11V5L12 2Z" fill="white"/>
+                        <path d="M9 12L11 14L15 10" stroke="#1e40af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Title -->
+            <h1 class="main-title">
+                <span class="title-part1">Pesquisa de</span>
+                <span class="title-gradient">Segurança Digital</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="subtitle">Descubra como estão seus hábitos de segurança na internet. Responda 10 perguntas rápidas e veja seus resultados instantaneamente.</p>
+
+            <!-- CTA Button -->
+            <button class="cta-button" id="start-survey-btn">
+                Iniciar Pesquisa
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+
+            <!-- Info Cards -->
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="info-icon blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect x="6" y="3" width="12" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                            <path d="M10 15H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3>Rápido e Fácil</h3>
+                    <p>Apenas 10 perguntas simples de Sim ou Não</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon purple">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect x="4" y="9" width="16" height="12" rx="2" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="12" cy="15" r="1.5" fill="currentColor"/>
+                            <path d="M12 11V13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3>100% Privado</h3>
+                    <p>Suas respostas não são armazenadas</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon green">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L4 5V11C4 16.55 7.16 21.74 12 23C16.84 21.74 20 16.55 20 11V5L12 2Z" stroke="currentColor" stroke-width="2"/>
+                            <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Resultados Instantâneos</h3>
+                    <p>Veja um gráfico com suas respostas na hora</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Survey Container -->
+    <div class="container survey-container hidden" id="survey-container">
+        <div class="survey-content">
+            <!-- Progress Indicator -->
+            <div class="progress-section">
+                <span class="progress-label">Progresso</span>
+                <span class="progress-percent" id="progress-percent">0%</span>
+            </div>
+
+            <!-- Question Card -->
+            <div class="question-card" id="question-card">
+                <!-- Question will be populated by JavaScript -->
+            </div>
+
+            <!-- Info Message -->
+            <p class="info-message">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                    <path d="M12 16V12M12 8H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Responda todas as perguntas para ver os resultados
+            </p>
+        </div>
+    </div>
+
+    <!-- Results Container -->
+    <div class="container results-container hidden" id="results-container">
+        <div class="results-content">
+            <!-- Results Header -->
+            <div class="results-header">
+                <div class="result-shield-icon green">
+                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L4 5V11C4 16.55 7.16 21.74 12 23C16.84 21.74 20 16.55 20 11V5L12 2Z" fill="white"/>
+                        <path d="M9 12L11 14L15 10" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h2 class="results-title">Resultados da Pesquisa</h2>
+            </div>
+
+            <!-- Protection Circle -->
+            <div class="protection-circle-container">
+                <div class="protection-circle-wrapper">
+                    <div class="protection-circle" id="protection-circle">
+                        <div class="circle-content">
+                            <span class="circle-percent" id="circle-percent">0%</span>
+                            <span class="circle-label">Proteção</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bar Chart -->
+            <div class="chart-container">
+                <h3 class="chart-title">Distribuição de Respostas</h3>
+                <div class="bar-chart" id="bar-chart">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Feedback Message -->
+            <div class="feedback-message" id="feedback-message">
+                <!-- Will be populated by JavaScript -->
+            </div>
+
+            <!-- Restart Button -->
+            <button class="cta-button" id="restart-btn">
+                Fazer Pesquisa Novamente
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
